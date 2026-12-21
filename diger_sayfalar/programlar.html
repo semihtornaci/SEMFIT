@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antrenman Programları | SEMFIT</title>
+  <meta name="description" content="Push Pull Legs, Upper/Lower, Torso/Limbs, PPL+Upper/Lower, Full Body ve 5x5 antrenman programlarının haftalık planlarını incele ve filtrele.">
+  <meta name="author" content="Semih Tornacı">
+  <meta property="og:title" content="Antrenman Programları | SEMFIT">
+  <meta property="og:description" content="Push Pull Legs, Upper/Lower, Torso/Limbs, PPL+Upper/Lower, Full Body ve 5x5 antrenman programlarının haftalık planlarını incele ve filtrele.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="atla-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a class="logo" href="../index.html" aria-label="SEMFIT ana sayfa">
+        <img src="../images/logo.svg" alt="" width="40" height="40">
+        <span>SEM<b>FIT</b></span>
+      </a>
+      <button class="menu-buton" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="ana-menu"><span></span></button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="../index.html">Ana Sayfa</a></li>
+          <li><a href="programlar.html" class="aktif" aria-current="page">Programlar</a></li>
+          <li><a href="hesaplayicilar.html">Hesaplayıcılar</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a class="btn btn--ana" href="hesaplayicilar.html#vki">VKİ Hesapla</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-baslik">
+      <img src="../images/programlar-baslik.jpg" alt="" width="1800" height="700">
+      <div class="kapsayici">
+        <nav class="yol-izi" aria-label="Sayfa konumu"><a href="../index.html">Ana Sayfa</a> / Programlar</nav>
+        <span class="ust-etiket">Antrenman programları</span>
+        <h1>Sana uygun programı bul</h1>
+        <p>Haftada kaç gün ayırabildiğini ve seviyeni seç, programın haftalık planını gün gün incele.</p>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="liste-baslik">
+      <div class="kapsayici">
+        <h2 id="liste-baslik" class="ekran-okuyucu">Program listesi</h2>
+        <div class="filtre-cubuk" role="group" aria-label="Program filtreleri">
+          <div class="filtre-grup"><span>Gün/hafta:</span><button class="filtre-btn secili" type="button" data-filtre="gun" data-deger="hepsi" aria-pressed="true">Tümü</button><button class="filtre-btn" type="button" data-filtre="gun" data-deger="3" aria-pressed="false">3 gün</button><button class="filtre-btn" type="button" data-filtre="gun" data-deger="4" aria-pressed="false">4 gün</button><button class="filtre-btn" type="button" data-filtre="gun" data-deger="5" aria-pressed="false">5 gün</button><button class="filtre-btn" type="button" data-filtre="gun" data-deger="6" aria-pressed="false">6 gün</button></div>
+          <div class="filtre-grup"><span>Seviye:</span><button class="filtre-btn secili" type="button" data-filtre="seviye" data-deger="hepsi" aria-pressed="true">Tümü</button><button class="filtre-btn" type="button" data-filtre="seviye" data-deger="baslangic" aria-pressed="false">Başlangıç</button><button class="filtre-btn" type="button" data-filtre="seviye" data-deger="orta" aria-pressed="false">Orta</button><button class="filtre-btn" type="button" data-filtre="seviye" data-deger="ileri" aria-pressed="false">İleri</button></div>
+        </div>
+        <p class="soluk" id="sonuc-sayisi" aria-live="polite"></p>
+        <div class="program-izgara" id="program-listesi">
+          <!-- Kartlar js/script.js içindeki "programlar" dizisinden oluşturulur -->
+        </div>
+        <p class="sonuc-yok" id="sonuc-yok">Bu filtrelere uygun program bulunamadı. Farklı bir gün veya seviye seçmeyi dene.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum--gri" aria-labelledby="karsilastir-baslik">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <span class="ust-etiket">Karşılaştırma</span>
+          <h2 id="karsilastir-baslik">Programlar bir bakışta</h2>
+        </div>
+        <div class="tablo-sarici">
+          <table class="karsilastirma">
+            <caption>Antrenman programlarının sıklık, seviye ve hedef karşılaştırması</caption>
+            <thead><tr><th scope="col">Program</th><th scope="col">Gün/hafta</th><th scope="col">Seviye</th><th scope="col">Hedef</th><th scope="col">Kime uygun?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Full Body</th><td>3</td><td>Başlangıç</td><td>Genel kondisyon</td><td>Spora yeni başlayanlar</td></tr>
+              <tr><th scope="row">5x5</th><td>3</td><td>Başlangıç</td><td>Maksimum güç</td><td>Temel hareketlerde güçlenmek isteyenler</td></tr>
+              <tr><th scope="row">Upper / Lower</th><td>4</td><td>Orta</td><td>Güç + hipertrofi</td><td>Yoğun tempoda çalışan / okuyanlar</td></tr>
+              <tr><th scope="row">Torso / Limbs</th><td>4</td><td>Orta</td><td>Hipertrofi</td><td>Kol ve bacak gelişimine odaklananlar</td></tr>
+              <tr><th scope="row">PPL + Upper/Lower</th><td>5</td><td>İleri</td><td>Güç + hipertrofi</td><td>Deneyimli, 5 gün ayırabilenler</td></tr>
+              <tr><th scope="row">Push Pull Legs</th><td>6</td><td>İleri</td><td>Hipertrofi</td><td>Maksimum kas hacmi hedefleyenler</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="program-detay" id="program-detay" aria-labelledby="detay-baslik">
+      <div class="detay-ust">
+        <img src="" alt="">
+        <h2 id="detay-baslik">Program</h2>
+        <button class="kapat-btn" type="button" aria-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="detay-govde"></div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici">
+      <div class="footer-izgara">
+        <div>
+          <a class="logo" href="../index.html"><img src="../images/logo.svg" alt="" width="40" height="40"><span>SEM<b>FIT</b></span></a>
+          <p>Hedefine uygun antrenman programını seç, ihtiyacını hesapla, gelişimini takip et.</p>
+        </div>
+        <div>
+          <h3>Sayfalar</h3>
+          <ul>
+            <li><a href="../index.html">Ana Sayfa</a></li>
+            <li><a href="programlar.html">Programlar</a></li>
+            <li><a href="hesaplayicilar.html">Hesaplayıcılar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Popüler programlar</h3>
+          <ul>
+            <li><a href="programlar.html?program=ppl">Push Pull Legs</a></li>
+            <li><a href="programlar.html?program=ul">Upper / Lower</a></li>
+            <li><a href="programlar.html?program=5x5">5x5 Güç</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>İletişim</h3>
+          <ul>
+            <li><a href="mailto:info@semfit.com">info@semfit.com</a></li>
+            <li><a href="tel:+902120000000">+90 (212) 000 00 00</a></li>
+            <li>İstanbul, Türkiye</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-alt">
+        <p>© <span id="yil">2026</span> SEMFIT · Semih Tornacı · Web Tasarımının Temelleri projesi</p>
+        <p>Fotoğraflar: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="yukari-btn" type="button" aria-label="Sayfanın başına dön">↑</button>
+  <script src="../js/script.js"></script>
+</body>
+</html>

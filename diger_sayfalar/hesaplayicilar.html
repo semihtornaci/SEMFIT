@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKİ ve Günlük Kalori Hesaplayıcı | SEMFIT</title>
+  <meta name="description" content="Vücut kitle indeksini (VKİ), bazal metabolizmanı, günlük kalori ihtiyacını ve protein, karbonhidrat, yağ makrolarını ücretsiz hesapla.">
+  <meta name="author" content="Semih Tornacı">
+  <meta property="og:title" content="VKİ ve Günlük Kalori Hesaplayıcı | SEMFIT">
+  <meta property="og:description" content="Vücut kitle indeksini (VKİ), bazal metabolizmanı, günlük kalori ihtiyacını ve protein, karbonhidrat, yağ makrolarını ücretsiz hesapla.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="atla-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a class="logo" href="../index.html" aria-label="SEMFIT ana sayfa">
+        <img src="../images/logo.svg" alt="" width="40" height="40">
+        <span>SEM<b>FIT</b></span>
+      </a>
+      <button class="menu-buton" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="ana-menu"><span></span></button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="../index.html">Ana Sayfa</a></li>
+          <li><a href="programlar.html">Programlar</a></li>
+          <li><a href="hesaplayicilar.html" class="aktif" aria-current="page">Hesaplayıcılar</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a class="btn btn--ana" href="hesaplayicilar.html#vki">VKİ Hesapla</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-baslik">
+      <img src="../images/hesap-baslik.jpg" alt="" width="1800" height="700">
+      <div class="kapsayici">
+        <nav class="yol-izi" aria-label="Sayfa konumu"><a href="../index.html">Ana Sayfa</a> / Hesaplayıcılar</nav>
+        <span class="ust-etiket">Ücretsiz araçlar</span>
+        <h1>VKİ ve kalori hesaplayıcı</h1>
+        <p>Vücut kitle indeksini, günlük kalori ihtiyacını ve hedefine uygun protein, karbonhidrat ve yağ miktarını öğren.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum--gri">
+      <div class="kapsayici hesap-izgara">
+        <!-- VKİ -->
+        <article class="hesap-kart" id="vki" aria-labelledby="vki-baslik">
+          <span class="ust-etiket">Araç 1</span>
+          <h2 id="vki-baslik">Vücut Kitle İndeksi (VKİ)</h2>
+          <p class="soluk">VKİ, kilonun boyunun karesine bölünmesiyle bulunur ve kilonun boyuna göre uygun olup olmadığını gösterir.</p>
+          <form id="vki-form" novalidate>
+            <div class="form-satir">
+              <div class="form-grup"><label for="vki-boy">Boy (cm)</label><input type="number" id="vki-boy" name="boy" min="100" max="250" placeholder="ör. 178" required></div>
+              <div class="form-grup"><label for="vki-kilo">Kilo (kg)</label><input type="number" id="vki-kilo" name="kilo" min="30" max="300" step="0.1" placeholder="ör. 75" required></div>
+            </div>
+            <button class="btn btn--ana btn--tam" type="submit">VKİ hesapla</button>
+          </form>
+          <div class="sonuc-kutu" id="vki-sonuc" aria-live="polite"></div>
+          <table class="vki-tablo">
+            <caption class="ekran-okuyucu">VKİ sınıflandırma tablosu</caption>
+            <thead><tr><th scope="col">VKİ aralığı</th><th scope="col">Sınıf</th></tr></thead>
+            <tbody>
+              <tr><td>18,5'in altı</td><td><span class="nokta" style="background:#1d4ed8"></span>Zayıf</td></tr>
+              <tr><td>18,5 – 24,9</td><td><span class="nokta" style="background:#15803d"></span>Normal</td></tr>
+              <tr><td>25 – 29,9</td><td><span class="nokta" style="background:#b45309"></span>Fazla kilolu</td></tr>
+              <tr><td>30 ve üzeri</td><td><span class="nokta" style="background:#b91c1c"></span>Obez</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- KALORİ -->
+        <article class="hesap-kart" id="kalori" aria-labelledby="kalori-baslik">
+          <span class="ust-etiket">Araç 2</span>
+          <h2 id="kalori-baslik">Günlük kalori ve makro ihtiyacı</h2>
+          <p class="soluk">Mifflin-St Jeor formülüyle bazal metabolizmanı, aktivite düzeyinle günlük harcamanı ve hedefine göre makrolarını hesaplar.</p>
+          <form id="kalori-form" novalidate>
+            <fieldset>
+              <legend>Cinsiyet</legend>
+              <div class="secim-grup">
+                <label><input type="radio" name="cinsiyet" value="erkek" checked required> Erkek</label>
+                <label><input type="radio" name="cinsiyet" value="kadin"> Kadın</label>
+              </div>
+            </fieldset>
+            <div class="form-satir">
+              <div class="form-grup"><label for="k-yas">Yaş</label><input type="number" id="k-yas" name="yas" min="15" max="90" placeholder="ör. 24" required></div>
+              <div class="form-grup"><label for="k-boy">Boy (cm)</label><input type="number" id="k-boy" name="boy" min="100" max="250" placeholder="ör. 178" required></div>
+            </div>
+            <div class="form-satir">
+              <div class="form-grup"><label for="k-kilo">Kilo (kg)</label><input type="number" id="k-kilo" name="kilo" min="30" max="300" step="0.1" placeholder="ör. 75" required></div>
+              <div class="form-grup">
+                <label for="k-hedef">Hedef</label>
+                <select id="k-hedef" name="hedef" required>
+                  <option value="yag">Yağ yakımı (−500 kcal)</option>
+                  <option value="koru" selected>Formu koruma</option>
+                  <option value="kas">Kas kazanımı (+300 kcal)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grup">
+              <label for="k-aktivite">Aktivite düzeyi</label>
+              <select id="k-aktivite" name="aktivite" required>
+                <option value="1.2">Hareketsiz (masa başı, spor yok)</option>
+                <option value="1.375">Az hareketli (haftada 1–3 gün spor)</option>
+                <option value="1.55" selected>Orta hareketli (haftada 3–5 gün spor)</option>
+                <option value="1.725">Çok hareketli (haftada 6–7 gün spor)</option>
+                <option value="1.9">Aşırı hareketli (günde 2 antrenman / fiziksel iş)</option>
+              </select>
+            </div>
+            <button class="btn btn--ana btn--tam" type="submit">Kalori ve makroları hesapla</button>
+          </form>
+          <div class="sonuc-kutu" id="kalori-sonuc" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="sss-baslik">
+      <div class="kapsayici iki-kolon">
+        <div>
+          <span class="ust-etiket">Sık sorulan sorular</span>
+          <h2 id="sss-baslik">Hesaplamalar nasıl yapılıyor?</h2>
+          <details><summary>VKİ nasıl hesaplanır?</summary><p>VKİ = kilo (kg) ÷ boy² (m). Örneğin 75 kg ve 1,78 m için 75 ÷ (1,78 × 1,78) = 23,7 bulunur.</p></details>
+          <details><summary>Bazal metabolizma (BMR) nedir?</summary><p>Vücudunun tam dinlenme hâlinde hayati fonksiyonlar için harcadığı enerjidir. Mifflin-St Jeor formülüyle yaş, boy, kilo ve cinsiyete göre hesaplanır.</p></details>
+          <details><summary>Makrolar nasıl dağıtılıyor?</summary><p>Protein kilogram başına 1,8–2,2 g, yağ toplam kalorinin %25'i olarak ayrılır; kalan kalori karbonhidrata verilir.</p></details>
+          <details><summary>Sonuçlar kesin mi?</summary><p>Hayır, bunlar ortalama değerlerdir. Kas oranı, sağlık durumu gibi etkenler sonucu değiştirir; uzman görüşü almalısın.</p></details>
+        </div>
+        <img src="../images/saglikli-tabak.jpg" alt="Sebze, tahıl ve proteinden oluşan sağlıklı bir yemek kasesi" loading="lazy" width="900" height="900" style="border-radius:24px;aspect-ratio:1;object-fit:cover">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici">
+      <div class="footer-izgara">
+        <div>
+          <a class="logo" href="../index.html"><img src="../images/logo.svg" alt="" width="40" height="40"><span>SEM<b>FIT</b></span></a>
+          <p>Hedefine uygun antrenman programını seç, ihtiyacını hesapla, gelişimini takip et.</p>
+        </div>
+        <div>
+          <h3>Sayfalar</h3>
+          <ul>
+            <li><a href="../index.html">Ana Sayfa</a></li>
+            <li><a href="programlar.html">Programlar</a></li>
+            <li><a href="hesaplayicilar.html">Hesaplayıcılar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Popüler programlar</h3>
+          <ul>
+            <li><a href="programlar.html?program=ppl">Push Pull Legs</a></li>
+            <li><a href="programlar.html?program=ul">Upper / Lower</a></li>
+            <li><a href="programlar.html?program=5x5">5x5 Güç</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>İletişim</h3>
+          <ul>
+            <li><a href="mailto:info@semfit.com">info@semfit.com</a></li>
+            <li><a href="tel:+902120000000">+90 (212) 000 00 00</a></li>
+            <li>İstanbul, Türkiye</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-alt">
+        <p>© <span id="yil">2026</span> SEMFIT · Semih Tornacı · Web Tasarımının Temelleri projesi</p>
+        <p>Fotoğraflar: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="yukari-btn" type="button" aria-label="Sayfanın başına dön">↑</button>
+  <script src="../js/script.js"></script>
+</body>
+</html>
